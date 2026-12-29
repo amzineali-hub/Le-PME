@@ -1,5 +1,4 @@
 import React from 'react';
-import { CalendarDays, Clock } from 'lucide-react';
 import { Language } from '../types';
 import { PARTY_PHONE_E164 } from '../data/siteStats';
 import { WhatsAppIcon } from './WhatsAppIcon';
@@ -12,17 +11,18 @@ export const MeetingBanner: React.FC<{ lang: Language }> = ({ lang }) => {
     : 'Bonjour, je souhaite recevoir le lien de la réunion du 3 janvier.';
 
   return (
-    <section className="max-w-4xl mx-auto rounded-3xl border-2 border-amber-400 bg-slate-900 text-white p-6 sm:p-10 text-center space-y-4">
-      <h2 className="text-2xl sm:text-3xl font-black text-amber-300">
-        {isAr ? 'تعالوا نلتقي ونتحاور' : 'Venez, on se retrouve !'}
-      </h2>
-      <p className="text-sm sm:text-base text-slate-200">
-        {isAr ? 'أمسية ودية عن بعد حول إدماج الشباب.' : 'Une soirée conviviale en ligne autour de l’inclusion des jeunes.'}
-      </p>
-      <div className="flex flex-wrap justify-center gap-4 font-bold">
-        <span className="inline-flex items-center gap-2"><CalendarDays className="w-5 h-5" />{isAr ? 'الأحد 3 يناير 2027' : 'Dimanche 3 janvier 2027'}</span>
-        <span className="inline-flex items-center gap-2"><Clock className="w-5 h-5" />{isAr ? '20:00 بتوقيت المغرب' : '20h00, heure du Maroc'}</span>
-      </div>
+    <section className="max-w-md mx-auto text-center space-y-4">
+      <img
+        src="/meeting-poster.jpg"
+        width={1080}
+        height={1920}
+        alt={
+          isAr
+            ? 'تعالوا نلتقي ونتحاور: لقاء عن بعد يوم الأحد 3 يناير 2027 على الساعة 20:00 بتوقيت المغرب'
+            : 'Venez, on se retrouve : réunion en ligne le dimanche 3 janvier 2027 à 20h00, heure du Maroc'
+        }
+        className="block w-full h-auto rounded-3xl shadow-2xl"
+      />
       <a
         href={`https://wa.me/${PARTY_PHONE_E164}?text=${encodeURIComponent(message)}`}
         target="_blank"
