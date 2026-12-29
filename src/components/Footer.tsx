@@ -3,7 +3,7 @@ import { TRANSLATIONS } from '../data/translations';
 import { MOROCCAN_REGIONS } from '../data/regions';
 import { Language } from '../types';
 import { PartyLogo } from './PartyLogo';
-import { ShieldCheck, Mail, Phone, MapPin, Heart } from 'lucide-react';
+import { Mail, Phone, Heart } from 'lucide-react';
 import { PARTY_EMAIL, PARTY_FACEBOOK_URL, PARTY_PHONE_DISPLAY, PARTY_PHONE_E164 } from '../data/siteStats';
 import { FacebookIcon } from './FacebookIcon';
 import { WhatsAppIcon } from './WhatsAppIcon';
@@ -27,7 +27,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, onSelectTab, onSelectRegio
         </div>
 
         {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Brand Col (2 cols) */}
           <div className="lg:col-span-2 space-y-4">
             <PartyLogo size="lg" lang={lang} inverted />
@@ -42,10 +42,6 @@ export const Footer: React.FC<FooterProps> = ({ lang, onSelectTab, onSelectRegio
             </div>
 
             <div className="space-y-1.5 text-xs text-slate-400 pt-2">
-              <div className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                <span>{t.footer.headquarters}</span>
-              </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-emerald-400 shrink-0" />
                 <a href={`mailto:${PARTY_EMAIL}`} dir="ltr" className="font-mono hover:text-white">{t.footer.email}</a>
@@ -113,18 +109,8 @@ export const Footer: React.FC<FooterProps> = ({ lang, onSelectTab, onSelectRegio
                 </button>
               </li>
               <li>
-                <button onClick={() => onSelectTab('resources')} className="hover:text-white transition-colors">
-                  {t.nav.resources}
-                </button>
-              </li>
-              <li>
                 <button onClick={() => onSelectTab('forum')} className="hover:text-white transition-colors">
                   {t.nav.forum}
-                </button>
-              </li>
-              <li>
-                <button onClick={() => onSelectTab('news')} className="hover:text-white transition-colors">
-                  {t.nav.news}
                 </button>
               </li>
             </ul>
@@ -151,27 +137,13 @@ export const Footer: React.FC<FooterProps> = ({ lang, onSelectTab, onSelectRegio
               ))}
             </ul>
           </div>
-
-          {/* Security & CNDP */}
-          <div className="space-y-3 text-xs">
-            <div className="font-bold text-amber-300 uppercase tracking-wider text-[11px]">
-              Sécurité & Données
-            </div>
-            <p className="text-slate-400 text-[11px] leading-relaxed">
-              Toutes les données relatives à la CIN et aux vérifications des listes électorales sont chiffrées selon les standards de la Commission Nationale de contrôle de la protection des Données à caractère Personnel (CNDP).
-            </p>
-            <div className="flex items-center gap-1.5 text-emerald-400 text-[11px] font-semibold">
-              <ShieldCheck className="w-4 h-4" />
-              <span>Chiffrement AES-256 & TLS 1.3</span>
-            </div>
-          </div>
         </div>
 
         {/* Copyright Bar */}
         <div className="pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
           <div>{t.footer.copyright}</div>
           <div className="flex items-center gap-1 text-[11px]">
-            <span>Plateforme Citoyenne du Parti du Maroc Émergeant</span>
+            <span>Plateforme Citoyenne du Parti du Maroc Émergent</span>
           </div>
         </div>
       </div>

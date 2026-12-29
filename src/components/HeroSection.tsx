@@ -83,7 +83,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <div className={`relative ${CIRCLE} bg-gradient-to-b from-white to-slate-100 shadow-[0_0_80px_rgba(255,255,255,0.35)] ring-1 ring-white/70 flex items-center justify-center`}>
                 <img
                   src="/logo.png?v=2"
-                  alt="Parti du Maroc Émergeant — حزب المغرب الصاعد"
+                  alt="Parti du Maroc Émergent — حزب المغرب الصاعد"
                   className="w-[69%] h-[80%] object-contain"
                 />
               </div>
@@ -100,7 +100,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   playsInline
                   preload="auto"
                   className="w-full h-full object-cover"
-                  aria-label={isAr ? 'فيديو تقديم حزب المغرب الصاعد' : 'Vidéo de présentation du Parti du Maroc Émergeant'}
+                  aria-label={isAr ? 'فيديو تقديم حزب المغرب الصاعد' : 'Vidéo de présentation du Parti du Maroc Émergent'}
                 />
                 {/* Les navigateurs n'autorisent l'autoplay qu'en muet : le son s'active d'un clic */}
                 <button
@@ -170,24 +170,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
 
         {/* Real-time National Figures */}
-        <div className="pt-8 border-t border-slate-800/80 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+        <div className="pt-8 border-t border-slate-800/80 grid grid-cols-2 gap-4 text-center max-w-xl mx-auto">
           <div className="p-3 rounded-xl bg-slate-800/40 border border-slate-700/40">
             <bdi dir="ltr" className="block text-xl sm:text-2xl font-black text-amber-400">
-              {MEMBERS_COUNT.toLocaleString('fr-FR')}
+              +{MEMBERS_COUNT.toLocaleString('fr-FR')}
             </bdi>
             <div className="text-[11px] sm:text-xs text-slate-300 mt-1 font-medium">{t.hero.statMembers}</div>
           </div>
           <div className="p-3 rounded-xl bg-slate-800/40 border border-slate-700/40">
             <bdi dir="ltr" className="block text-xl sm:text-2xl font-black text-emerald-400">12 / 12</bdi>
             <div className="text-[11px] sm:text-xs text-slate-300 mt-1 font-medium">{t.hero.statRegions}</div>
-          </div>
-          <div className="p-3 rounded-xl bg-slate-800/40 border border-slate-700/40">
-            <bdi dir="ltr" className="block text-xl sm:text-2xl font-black text-amber-400">340+</bdi>
-            <div className="text-[11px] sm:text-xs text-slate-300 mt-1 font-medium">{t.hero.statProposals}</div>
-          </div>
-          <div className="p-3 rounded-xl bg-slate-800/40 border border-slate-700/40">
-            <bdi dir="ltr" className="block text-xl sm:text-2xl font-black text-teal-300">100%</bdi>
-            <div className="text-[11px] sm:text-xs text-slate-300 mt-1 font-medium">{t.hero.statVerified}</div>
           </div>
         </div>
       </div>

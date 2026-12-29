@@ -1,7 +1,7 @@
 # Chiffres et régions du site / أرقام وجهات الموقع
 > Note pour l'assistant : ces informations viennent du site officiel. Les noms des coordinateurs régionaux et les effectifs par région ne sont pas publiés : ne les donne pas, et dis que ces détails ne sont pas disponibles ; pour joindre un coordinateur, oriente vers le contact du parti.
 
-Nombre d'adhérents : 1050 (chiffre communiqué par la direction du parti, octobre 2026) — عدد المنخرطين : 1050 (حسب ما أعلنته قيادة الحزب، أكتوبر 2026)
+Nombre d'adhérents : 1150 et plus (chiffre communiqué par la direction du parti, décembre 2026) — عدد المنخرطين : أكثر من 1150
 
 Le parti est organisé en 12 régions du Royaume :
 - Tanger-Tétouan-Al Hoceïma (طنجة - تطوان - الحسيمة) — chef-lieu : Tanger (طنجة) ; provinces et préfectures : Tanger-Assilah, Tétouan, Al Hoceïma, Larache, Chefchaouen, Ouezzane, M’diq-Fnideq, Fahs-Anjra

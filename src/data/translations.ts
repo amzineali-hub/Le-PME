@@ -1,6 +1,6 @@
 export const TRANSLATIONS = {
   fr: {
-    partyName: "Parti du Maroc Émergeant",
+    partyName: "Parti du Maroc Émergent",
     partyNameAr: "حزب المغرب الصاعد",
     partyAcronym: "PME",
     slogan: "Ensemble pour un Maroc moderne, équitable et souverain",
@@ -15,7 +15,7 @@ export const TRANSLATIONS = {
       memberPortal: "Espace Membre",
       forum: "Forum Citoyen",
       consultations: "Sondages & Votes",
-      events: "Événements",
+      events: "Réunion",
       resources: "Ressources",
       news: "Actualités",
       login: "Connexion",
@@ -29,7 +29,7 @@ export const TRANSLATIONS = {
       badge: "Notre Doctrine : Développement Scientifique, Innovation, Formation, Qualification & Accompagnement des Jeunes",
       titleMain: "Construisons Ensemble",
       titleHighlight: "L'Émergence du Maroc",
-      description: "Le Parti du Maroc Émergeant (PME) réunit les citoyennes et citoyens engagés de toutes les 12 régions du Royaume. Adhérez en ligne, joignez votre fiche d’inscription électorale et participez directement à nos débats et consultations démocratiques.",
+      description: "Le Parti du Maroc Émergent (PME) réunit les citoyennes et citoyens engagés de toutes les 12 régions du Royaume. Adhérez en ligne, joignez votre fiche d’inscription électorale et participez directement à nos débats et consultations démocratiques.",
       joinBtn: "Devenir Adhérent (Carte Immédiate)",
       forumBtn: "Participer aux Débats Citoyens",
       exploreRegions: "Découvrir nos 12 Coordinations",
@@ -73,7 +73,7 @@ export const TRANSLATIONS = {
     // Inscription Form
     registration: {
       badge: "Adhésion Officielle Sécurisée",
-      title: "Rejoignez le Parti du Maroc Émergeant",
+      title: "Rejoignez le Parti du Maroc Émergent",
       subtitle: "Inscription en ligne simplifiée, dépôt de votre fiche d’inscription sur les listes électorales et fiche récapitulative d’adhésion.",
       step1: "1. Identité & CIN",
       step2: "2. Région & Contact",
@@ -111,7 +111,7 @@ export const TRANSLATIONS = {
         photoChangeBtn: "Changer la photo",
         photoHelp: "Format JPG ou PNG. Cette photo figurera sur votre carte de membre numérique officielle.",
         orSelectAvatar: "Ou choisir un avatar de militant :",
-        termsLabel: "J'adhère aux principes et aux statuts du Parti du Maroc Émergeant et j'autorise le parti à contrôler mon inscription sur les listes électorales à partir de la fiche que je fournis.",
+        termsLabel: "J'adhère aux principes et aux statuts du Parti du Maroc Émergent et j'autorise le parti à contrôler mon inscription sur les listes électorales à partir de la fiche que je fournis.",
         nextBtn: "Continuer l'inscription",
         backBtn: "Retour",
         verifyBtn: "Lancer la vérification électorale nationale",
@@ -159,7 +159,7 @@ export const TRANSLATIONS = {
       republic: "Royaume du Maroc",
       cardTitle: "CARTE DE MEMBRE FONDATEUR",
       cardTitleAr: "بطاقة عضو مؤسس",
-      partyTitle: "PARTI DU MAROC ÉMERGEANT",
+      partyTitle: "PARTI DU MAROC ÉMERGENT",
       partyTitleAr: "حزب المغرب الصاعد",
       validity: "Validité : 2026 - 2027",
       matricule: "Matricule :",
@@ -403,7 +403,7 @@ export const TRANSLATIONS = {
     news: {
       tagline: "Actualités & Mobilisation",
       title: "Communiqués & Agenda Politique",
-      subtitle: "Suivez le déploiement sur le terrain du Parti du Maroc Émergeant dans les 12 régions du Royaume.",
+      subtitle: "Suivez le déploiement sur le terrain du Parti du Maroc Émergent dans les 12 régions du Royaume.",
       readMore: "Lire le communiqué complet",
       officialStatement: "Communiqué Officiel",
       upcomingEvents: "Agenda des Rencontres & Congrès",
@@ -412,7 +412,7 @@ export const TRANSLATIONS = {
 
     // Footer
     footer: {
-      desc: "Le Parti du Maroc Émergeant (حزب المغرب الصاعد) est un mouvement politique national fondé sur la démocratie participative, la justice sociale, l'innovation et la solidarité entre toutes les composantes du Royaume.",
+      desc: "Le Parti du Maroc Émergent (حزب المغرب الصاعد) est un mouvement politique national fondé sur la démocratie participative, la justice sociale, l'innovation et la solidarité entre toutes les composantes du Royaume.",
       motto: "Dieu, la Patrie, le Roi | الله، الوطن، الملك",
       headquarters: "Siège Central : Avenue Mohammed VI, Rabat, Royaume du Maroc",
       email: "developpementistes@gmail.com",
@@ -423,7 +423,7 @@ export const TRANSLATIONS = {
         democracy: "Espace Citoyen",
         legal: "Mentions Légales",
       },
-      copyright: "© 2026 Parti du Maroc Émergeant (PME). Tous droits réservés. Plateforme conforme aux normes de protection des données personnelles (CNDP).",
+      copyright: "© 2026 Parti du Maroc Émergent (PME). Tous droits réservés.",
     }
   },
 
@@ -851,7 +851,7 @@ export const TRANSLATIONS = {
         democracy: "الفضاء الديمقراطي",
         legal: "إشعار قانوني",
       },
-      copyright: "© 2026 حزب المغرب الصاعد (PME). جميع الحقوق محفوظة. منصة متوافقة مع معايير حماية المعطيات ذات الطابع الشخصي (CNDP).",
+      copyright: "© 2026 حزب المغرب الصاعد (PME). جميع الحقوق محفوظة.",
     }
   }
 };

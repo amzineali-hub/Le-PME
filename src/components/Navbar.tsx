@@ -45,9 +45,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'regions', label: t.nav.regions },
     { id: 'consultations', label: t.nav.consultations },
     { id: 'events', label: t.nav.events },
-    { id: 'resources', label: t.nav.resources },
     { id: 'forum', label: t.nav.forum },
-    { id: 'news', label: t.nav.news },
     ...(currentUser && (currentUser.role === 'admin' || currentUser.role === 'bureau_politique' || currentUser.role === 'regional_coordinator')
       ? [{ id: 'admin', label: isAr ? 'الإدارة' : 'Administration' }]
       : []),
@@ -69,7 +67,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="flex items-center gap-2.5">
             <img src="/logo.png?v=2" alt="PME" className="h-12 w-auto shrink-0" />
             <div className="hidden sm:block min-[1560px]:hidden min-[1700px]:block leading-tight whitespace-nowrap">
-              <div className="text-sm font-extrabold text-slate-900">Parti du Maroc Émergeant</div>
+              <div className="text-sm font-extrabold text-slate-900">Parti du Maroc Émergent</div>
               <div className="text-sm font-bold text-teal-700 font-arabic">حزب المغرب الصاعد</div>
             </div>
           </div>

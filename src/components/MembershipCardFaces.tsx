@@ -68,7 +68,7 @@ export const CardFront: React.FC<FaceProps> = ({ member, lang, className = '', s
               <span>{t.card.cardTitle}</span>
             </div>
             <div className="font-extrabold text-xs sm:text-sm tracking-tight text-white flex items-center gap-1.5">
-              <span>Parti du Maroc Émergeant</span>
+              <span>Parti du Maroc Émergent</span>
               <span className="text-amber-400">|</span>
               <span className="font-arabic font-bold text-amber-200">حزب المغرب الصاعد</span>
             </div>

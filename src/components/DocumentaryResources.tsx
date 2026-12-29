@@ -125,7 +125,7 @@ export const DocumentaryResources: React.FC<DocumentaryResourcesProps> = ({
     // Create an official text file with letterhead representation
     const content = [
       '=================================================================',
-      'ROYAUME DU MAROC - PARTI DU MAROC ÉMERGEANT (PME)',
+      'ROYAUME DU MAROC - PARTI DU MAROC ÉMERGENT (PME)',
       'المملكة المغربية - حزب المغرب الصاعد',
       '=================================================================',
       '',

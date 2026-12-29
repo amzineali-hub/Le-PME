@@ -1,9 +1,9 @@
-# Guide pratique : adhésion et plateforme du Parti du Maroc Émergeant (حزب المغرب الصاعد)
+# Guide pratique : adhésion et plateforme du Parti du Maroc Émergent (حزب المغرب الصاعد)
 
 > Note pour l'assistant : ce guide décrit l'état réel de la plateforme. Ne promets rien qui n'y figure pas (dates de congrès, tarifs, cotisations, noms de responsables, résultats électoraux). En cas de doute, renvoie vers le contact du parti.
 
 ## Qui sommes-nous
-- Nom : Le Parti du Maroc Émergeant (PME) — حزب المغرب الصاعد. Devise : « La politique autrement ».
+- Nom : Le Parti du Maroc Émergent (PME) — حزب المغرب الصاعد. Devise : « La politique autrement ».
 - Le parti est **en cours de constitution**. Les premiers adhérents sont des **membres fondateurs**.
 - Orientation : référence « développement scientifique » (science, technologie, innovation, formation, qualification et accompagnement des jeunes), sous la monarchie constitutionnelle. Le détail est dans le projet politique (voir le document correspondant).
 
@@ -26,7 +26,7 @@
 - Téléphone et WhatsApp : +212 6 74 29 30 63
 - Email : developpementistes@gmail.com
 - Siège : Avenue Mohammed VI, Rabat, Royaume du Maroc
-- Page Facebook : https://www.facebook.com/cyramaliac/
+- Page Facebook : https://www.facebook.com/share/1Si3vwm6yL/
 
 ## Réponses types
 - « Combien ça coûte d'adhérer ? » : le site n'indique aucune cotisation ; ne pas en inventer, renvoyer vers le contact.

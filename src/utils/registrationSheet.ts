@@ -76,7 +76,7 @@ export function printRegistrationSheet(member: Member): void {
 <header>
   <img class="logo" src="${origin}/logo.png" alt="Logo PME">
   <div>
-    <h1>Le Parti du Maroc Émergeant — حزب المغرب الصاعد</h1>
+    <h1>Le Parti du Maroc Émergent — حزب المغرب الصاعد</h1>
     <p>Royaume du Maroc / المملكة المغربية</p>
   </div>
 </header>

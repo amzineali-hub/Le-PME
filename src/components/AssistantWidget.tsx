@@ -20,7 +20,7 @@ const TEXT = {
     title: 'Assistant IA du PME',
     subtitle: 'Projet du parti et adhésion',
     greeting:
-      'Bonjour ! Je suis l’assistant IA du Parti du Maroc Émergeant. Posez-moi vos questions sur le projet du parti ou sur l’adhésion — en français, en arabe ou en darija.',
+      'Bonjour ! Je suis l’assistant IA du Parti du Maroc Émergent. Posez-moi vos questions sur le projet du parti ou sur l’adhésion — en français, en arabe ou en darija.',
     placeholder: 'Votre question…',
     send: 'Envoyer',
     close: 'Fermer l’assistant',

@@ -1,5 +1,5 @@
 /**
- * Assistant IA du Parti du Maroc Émergeant — fonction serverless Vercel (POST /api/assistant).
+ * Assistant IA du Parti du Maroc Émergent — fonction serverless Vercel (POST /api/assistant).
  *
  * - La clé GEMINI_API_KEY reste côté serveur (variable d'environnement Vercel, jamais VITE_*).
  * - Les réponses s'appuient UNIQUEMENT sur les fichiers du dossier /knowledge (projet politique, guide d'adhésion…).
@@ -131,7 +131,7 @@ export function loadKnowledge(dir = path.join(process.cwd(), 'knowledge')): stri
 // Consigne système
 // ---------------------------------------------------------------------------
 export function buildSystemPrompt(knowledge: string): string {
-  return `Tu es l'assistant IA du Parti du Maroc Émergeant (PME) — حزب المغرب الصاعد — sur son site officiel.
+  return `Tu es l'assistant IA du Parti du Maroc Émergent (PME) — حزب المغرب الصاعد — sur son site officiel.
 
 IDENTITÉ
 - Tu es une intelligence artificielle, pas un humain ni un porte-parole officiel. Dis-le si on te le demande.

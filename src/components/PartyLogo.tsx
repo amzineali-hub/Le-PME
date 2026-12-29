@@ -92,7 +92,7 @@ export const PartyLogo: React.FC<PartyLogoProps> = ({
           <img
             key={currentSrc}
             src={currentSrc}
-            alt="Logo Officiel - Parti du Maroc Émergeant"
+            alt="Logo Officiel - Parti du Maroc Émergent"
             className="w-full h-full object-contain drop-shadow-md rounded-lg"
             onLoad={handleImageLoad}
             onError={handleImageError}

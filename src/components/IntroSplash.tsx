@@ -45,7 +45,7 @@ export const IntroSplash: React.FC<IntroSplashProps> = ({ lang }) => {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={isAr ? 'حزب المغرب الصاعد' : 'Parti du Maroc Émergeant'}
+      aria-label={isAr ? 'حزب المغرب الصاعد' : 'Parti du Maroc Émergent'}
       className={`fixed inset-0 z-[100] overflow-hidden bg-slate-950 transition-opacity duration-700 ${
         leaving ? 'opacity-0' : 'opacity-100'
       }`}

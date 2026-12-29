@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Member, Language } from '../types';
 import { MOROCCAN_REGIONS } from '../data/regions';
 import { TRANSLATIONS } from '../data/translations';
-import { PARTY_DOCUMENTS } from '../data/mockData';
 import { MembershipCard } from './MembershipCard';
 import { DossierCard } from './DossierCard';
 import { UrgentReminder } from './UrgentReminder';
@@ -158,7 +157,6 @@ export const MemberPortal: React.FC<MemberPortalProps> = ({
         {[
           { id: 'overview', label: t.portal.tabs.overview, icon: Users },
           { id: 'card', label: t.portal.tabs.myCard, icon: Award },
-          { id: 'documents', label: t.portal.tabs.documents, icon: FileText },
           { id: 'region', label: t.portal.tabs.committee, icon: MapPin },
           { id: 'activity', label: t.portal.tabs.activity, icon: Vote },
         ].map((tab) => {
@@ -270,16 +268,7 @@ export const MemberPortal: React.FC<MemberPortalProps> = ({
                 <div className="text-xs text-slate-500">Participer aux assemblées de section locales.</div>
               </button>
 
-              <button
-                onClick={() => (onGoToResources ? onGoToResources() : setActiveTab('documents'))}
-                className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-500 hover:shadow-md transition-all text-left space-y-2 group"
-              >
-                <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <FileText className="w-5 h-5" />
-                </div>
-                <div className="font-bold text-sm text-slate-900">{t.portal.quickActions.downloadKit}</div>
-                <div className="text-xs text-slate-500">Statuts, argumentaires et supports officiels.</div>
-              </button>
+              
             </div>
           </div>
 
@@ -353,50 +342,6 @@ export const MemberPortal: React.FC<MemberPortalProps> = ({
       )}
 
       {/* ================= TAB 3: DOCUMENTS ================= */}
-      {activeTab === 'documents' && (
-        <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-6 animate-in fade-in duration-200">
-          <div>
-            <h3 className="text-xl font-extrabold text-slate-900">{t.portal.documentsTitle}</h3>
-            <p className="text-xs text-slate-500 mt-1">{t.portal.documentsDesc}</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {PARTY_DOCUMENTS.map((doc) => (
-              <div
-                key={doc.id}
-                className="p-5 rounded-2xl border border-slate-200 hover:border-emerald-500 bg-slate-50/50 hover:bg-white transition-all space-y-3 flex flex-col justify-between"
-              >
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 uppercase font-mono">
-                      {doc.fileFormat} • {doc.fileSize}
-                    </span>
-                  </div>
-                  <h4 className="font-bold text-slate-900 text-sm">{isAr ? doc.titleAr : doc.titleFr}</h4>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    {isAr ? doc.descriptionAr : doc.descriptionFr}
-                  </p>
-                </div>
-
-                <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
-                  <span className="text-[11px] text-slate-400">{doc.date}</span>
-                  <a
-                    href="#"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      alert(isAr ? `جاري تحميل ${doc.titleAr}...` : `Téléchargement du document ${doc.titleFr} en cours...`);
-                    }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm transition-colors"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                    <span>{t.portal.downloadFile}</span>
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
 
       {/* ================= TAB 4: REGIONAL COMMITTEE ================= */}
       {activeTab === 'region' && (
@@ -411,45 +356,9 @@ export const MemberPortal: React.FC<MemberPortalProps> = ({
               </h3>
               <p className="text-xs text-slate-500">{memberRegion.descriptionFr}</p>
             </div>
-            <span className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-              {memberRegion.membersCount.toLocaleString()} {t.regions.membersInRegion}
-            </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Coordinator Contact Card */}
-            <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200 space-y-4">
-              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">
-                {t.regions.coordinator}
-              </span>
-              <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-full bg-emerald-700 text-white flex items-center justify-center font-bold text-lg shadow">
-                  {memberRegion.coordinatorName.substring(0, 2)}
-                </div>
-                <div>
-                  <h4 className="font-extrabold text-slate-900 text-base">{memberRegion.coordinatorName}</h4>
-                  <div className="text-xs text-emerald-700 font-medium">Secrétaire Régional Élu</div>
-                </div>
-              </div>
-
-              <div className="space-y-2 pt-2 border-t border-slate-200 text-xs text-slate-600">
-                <div className="flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-emerald-700" />
-                  <span className="font-mono">{memberRegion.coordinatorEmail}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-emerald-700" />
-                  <span>Siège Régional : {memberRegion.capitalFr}</span>
-                </div>
-              </div>
-
-              <button
-                onClick={() => alert(`Message envoyé à la coordination de ${memberRegion.nameFr}`)}
-                className="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-sm transition-colors"
-              >
-                {t.regions.contactCoordination}
-              </button>
-            </div>
 
             {/* Provinces in this region */}
             <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200 space-y-3">

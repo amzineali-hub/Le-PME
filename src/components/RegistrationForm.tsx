@@ -529,9 +529,6 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({
                     <span className="mx-2 text-slate-300">•</span>
                     <span>{isAr ? `الشيف-ليو: ${selectedRegion.capitalAr}` : `Chef-lieu: ${selectedRegion.capitalFr}`}</span>
                   </div>
-                  <div className="text-emerald-700 font-bold">
-                    {selectedRegion.membersCount.toLocaleString()} {t.hero.statMembers}
-                  </div>
                 </div>
               </div>
 

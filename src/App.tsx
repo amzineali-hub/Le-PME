@@ -10,14 +10,7 @@ import {
   DebateTopic,
   CitizenPoll,
   DebateComment,
-  PartyEvent,
-  PartyDocument,
 } from './types';
-import {
-  INITIAL_EVENTS,
-  PARTY_DOCUMENTS,
-  INITIAL_NEWS,
-} from './data/mockData';
 import { describeError, logoutMember, watchSession } from './services/memberService';
 import {
   addDebateComment,
@@ -41,9 +34,7 @@ import { RegistrationForm } from './components/RegistrationForm';
 import { MemberPortal } from './components/MemberPortal';
 import { CitizenForum } from './components/CitizenForum';
 import { PollsConsultation } from './components/PollsConsultation';
-import { EventsManager } from './components/EventsManager';
-import { DocumentaryResources } from './components/DocumentaryResources';
-import { NewsAgenda } from './components/NewsAgenda';
+import { MeetingBanner } from './components/MeetingBanner';
 import { AuthModal } from './components/AuthModal';
 import { AdminPanel } from './components/AdminPanel';
 import { WhatsAppButton } from './components/WhatsAppButton';
@@ -73,8 +64,6 @@ export default function App() {
     polls: {},
   });
   const [notice, setNotice] = useState<string>('');
-  const [events, setEvents] = useState<PartyEvent[]>(INITIAL_EVENTS);
-  const [documents, setDocuments] = useState<PartyDocument[]>(PARTY_DOCUMENTS);
 
   // Restore the Firebase session (and follow sign-out) on load
   useEffect(() => watchSession(setCurrentUser), []);
@@ -174,91 +163,6 @@ export default function App() {
     setPollStatus(pollId, poll.status === 'open' ? 'closed' : 'open').catch(showError);
   };
 
-  // ================= EVENTS HANDLERS =================
-  const handleRegisterEvent = (eventId: string) => {
-    if (!currentUser) {
-      setIsAuthModalOpen(true);
-      return;
-    }
-
-    setEvents((prev) =>
-      prev.map((ev) => {
-        if (ev.id !== eventId) return ev;
-        if (ev.registeredMemberIds.includes(currentUser.id)) return ev;
-        return {
-          ...ev,
-          registeredMemberIds: [...ev.registeredMemberIds, currentUser.id],
-        };
-      })
-    );
-  };
-
-  const handleUnregisterEvent = (eventId: string) => {
-    if (!currentUser) return;
-    setEvents((prev) =>
-      prev.map((ev) => {
-        if (ev.id !== eventId) return ev;
-        return {
-          ...ev,
-          registeredMemberIds: ev.registeredMemberIds.filter((id) => id !== currentUser.id),
-          reminderSubscribedMemberIds: ev.reminderSubscribedMemberIds.filter(
-            (id) => id !== currentUser.id
-          ),
-        };
-      })
-    );
-  };
-
-  const handleToggleReminder = (eventId: string) => {
-    if (!currentUser) {
-      setIsAuthModalOpen(true);
-      return;
-    }
-
-    setEvents((prev) =>
-      prev.map((ev) => {
-        if (ev.id !== eventId) return ev;
-        const isSubscribed = ev.reminderSubscribedMemberIds.includes(currentUser.id);
-        return {
-          ...ev,
-          reminderSubscribedMemberIds: isSubscribed
-            ? ev.reminderSubscribedMemberIds.filter((id) => id !== currentUser.id)
-            : [...ev.reminderSubscribedMemberIds, currentUser.id],
-        };
-      })
-    );
-  };
-
-  const handleCreateEvent = (
-    eventData: Omit<PartyEvent, 'id' | 'registeredMemberIds' | 'reminderSubscribedMemberIds'>
-  ) => {
-    const newEvent: PartyEvent = {
-      ...eventData,
-      id: `evt-${Date.now()}`,
-      registeredMemberIds: currentUser ? [currentUser.id] : [],
-      reminderSubscribedMemberIds: currentUser ? [currentUser.id] : [],
-    };
-    setEvents([newEvent, ...events]);
-  };
-
-  // ================= DOCUMENTARY RESOURCES HANDLERS =================
-  const handleUploadDocument = (
-    docData: Omit<PartyDocument, 'id' | 'downloadsCount'>
-  ) => {
-    const newDoc: PartyDocument = {
-      ...docData,
-      id: `doc-${Date.now()}`,
-      downloadsCount: 1,
-    };
-    setDocuments([newDoc, ...documents]);
-  };
-
-  const handleDownloadDocument = (docId: string) => {
-    setDocuments((prev) =>
-      prev.map((d) => (d.id === docId ? { ...d, downloadsCount: d.downloadsCount + 1 } : d))
-    );
-  };
-
   // ================= CITIZEN DEBATES HANDLERS =================
   const handleAddDebate = (
     data: Omit<DebateTopic, 'id' | 'votesFor' | 'votesAgainst' | 'votesNeutral' | 'commentsCount'>
@@ -335,6 +239,10 @@ export default function App() {
             />
 
             <section className="px-4 sm:px-6">
+              <MeetingBanner lang={lang} />
+            </section>
+
+            <section className="px-4 sm:px-6">
               <ManifestoSection lang={lang} />
             </section>
 
@@ -380,20 +288,6 @@ export default function App() {
               />
             </section>
 
-            {/* Events Showcase on Home */}
-            <section className="px-4 sm:px-6">
-              <EventsManager
-                events={events}
-                currentUser={currentUser}
-                lang={lang}
-                onRegisterEvent={handleRegisterEvent}
-                onUnregisterEvent={handleUnregisterEvent}
-                onToggleReminder={handleToggleReminder}
-                onCreateEvent={handleCreateEvent}
-                onOpenAuthModal={() => setIsAuthModalOpen(true)}
-              />
-            </section>
-
             <section>
               <PosterGallery
                 images={GALLERY_BANDS[2]}
@@ -402,22 +296,6 @@ export default function App() {
                 title={{ fr: "Ensemble pour un Maroc émergent", ar: "معاً من أجل مغرب صاعد" }}
                 subtitle={{ fr: "Une politique autrement, ouverte à toutes et à tous.", ar: "سياسة بشكل مختلف، مفتوحة للجميع." }}
               />
-            </section>
-
-            {/* Documentary Resources Showcase on Home */}
-            <section className="px-4 sm:px-6">
-              <DocumentaryResources
-                documents={documents}
-                currentUser={currentUser}
-                lang={lang}
-                onUploadDocument={handleUploadDocument}
-                onDownloadDocument={handleDownloadDocument}
-                onOpenAuthModal={() => setIsAuthModalOpen(true)}
-              />
-            </section>
-
-            <section className="px-4 sm:px-6">
-              <NewsAgenda articles={INITIAL_NEWS} lang={lang} />
             </section>
           </div>
         )}
@@ -475,10 +353,6 @@ export default function App() {
                   setCurrentTab('events');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                onGoToResources={() => {
-                  setCurrentTab('resources');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
                 onLogout={handleLogout}
               />
             ) : (
@@ -526,29 +400,7 @@ export default function App() {
 
         {currentTab === 'events' && (
           <div className="py-12 px-4 sm:px-6">
-            <EventsManager
-              events={events}
-              currentUser={currentUser}
-              lang={lang}
-              onRegisterEvent={handleRegisterEvent}
-              onUnregisterEvent={handleUnregisterEvent}
-              onToggleReminder={handleToggleReminder}
-              onCreateEvent={handleCreateEvent}
-              onOpenAuthModal={() => setIsAuthModalOpen(true)}
-            />
-          </div>
-        )}
-
-        {currentTab === 'resources' && (
-          <div className="py-12 px-4 sm:px-6">
-            <DocumentaryResources
-              documents={documents}
-              currentUser={currentUser}
-              lang={lang}
-              onUploadDocument={handleUploadDocument}
-              onDownloadDocument={handleDownloadDocument}
-              onOpenAuthModal={() => setIsAuthModalOpen(true)}
-            />
+            <MeetingBanner lang={lang} />
           </div>
         )}
 
@@ -571,12 +423,6 @@ export default function App() {
         {currentTab === 'admin' && (
           <div className="py-12 px-4 sm:px-6">
             <AdminPanel currentUser={currentUser} lang={lang} />
-          </div>
-        )}
-
-        {currentTab === 'news' && (
-          <div className="py-12 px-4 sm:px-6">
-            <NewsAgenda articles={INITIAL_NEWS} lang={lang} />
           </div>
         )}
       </main>

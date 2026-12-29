@@ -13,7 +13,7 @@ export const WhatsAppButton: React.FC<WhatsAppButtonProps> = ({ lang }) => {
   const isAr = lang === 'ar';
   const text = isAr
     ? 'مرحباً، أود الحصول على معلومات حول حزب المغرب الصاعد.'
-    : 'Bonjour, je souhaite des informations sur le Parti du Maroc Émergeant.';
+    : 'Bonjour, je souhaite des informations sur le Parti du Maroc Émergent.';
   const href = `https://wa.me/${PARTY_PHONE_E164}?text=${encodeURIComponent(text)}`;
   const label = isAr ? 'تواصل معنا عبر واتساب' : 'Nous contacter sur WhatsApp';
 

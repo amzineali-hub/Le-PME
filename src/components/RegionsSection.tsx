@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { MOROCCAN_REGIONS } from '../data/regions';
 import { TRANSLATIONS } from '../data/translations';
 import { MoroccanRegion, Language } from '../types';
-import { MapPin, Users, Mail, ArrowRight, Search, Building2 } from 'lucide-react';
+import { MapPin, Mail, ArrowRight, Search, Building2 } from 'lucide-react';
 
 interface RegionsSectionProps {
   lang: Language;
@@ -66,10 +66,6 @@ export const RegionsSection: React.FC<RegionsSectionProps> = ({
                 <div className="flex items-center justify-between">
                   <span className="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-emerald-900 text-emerald-200">
                     {region.code}
-                  </span>
-                  <span className="text-xs font-bold text-emerald-700 flex items-center gap-1">
-                    <Users className="w-3.5 h-3.5" />
-                    <span>{region.membersCount.toLocaleString()} {isAr ? 'منخرط' : 'membres'}</span>
                   </span>
                 </div>
 
