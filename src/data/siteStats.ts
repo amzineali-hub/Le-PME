@@ -14,4 +14,4 @@ export const PARTY_FACEBOOK_URL = 'https://www.facebook.com/share/1Si3vwm6yL/';
 
 // Compteur de visiteurs : valeur affichée au premier visiteur enregistré (les visiteurs d'avant la mise en place du compteur).
 // Affiché = VISITORS_START - 1 + visiteurs réellement comptés.
-export const VISITORS_START = 1;
+export const VISITORS_START = 1250;
