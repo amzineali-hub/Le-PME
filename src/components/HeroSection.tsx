@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { TRANSLATIONS } from '../data/translations';
 import { Language } from '../types';
 import { MEMBERS_COUNT } from '../data/siteStats';
+import { ENTER_EVENT, intro } from './IntroSplash';
 import { ArrowRight, ShieldCheck, Users, Vote, Sparkles, CheckCircle2, Volume2, VolumeX } from 'lucide-react';
 
 // Même diamètre pour le logo et la vidéo : 16 rem sur mobile, 20 rem sur tablette, 23 rem sur grand écran
@@ -27,7 +28,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const videoRef = useRef<HTMLVideoElement>(null);
   const [soundOn, setSoundOn] = useState(false);
 
-  // Tente le son d'emblée ; si le navigateur refuse, démarre en muet puis active le son au premier geste.
+  // La vidéo démarre à l'entrée sur le site, depuis le début et avec le son.
+  // Si le navigateur refuse le son, elle démarre en muet puis l'active au premier geste.
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
@@ -37,15 +39,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       v.muted = false;
       v.play().then(() => setSoundOn(true)).catch(() => undefined);
     };
-    v.muted = false;
-    v.play()
-      .then(() => setSoundOn(true))
-      .catch(() => {
-        v.muted = true;
-        v.play().catch(() => undefined);
-        events.forEach((e) => window.addEventListener(e, unlock, { once: true }));
-      });
-    return () => events.forEach((e) => window.removeEventListener(e, unlock));
+    const start = () => {
+      v.currentTime = 0;
+      v.muted = false;
+      v.play()
+        .then(() => setSoundOn(true))
+        .catch(() => {
+          v.muted = true;
+          v.play().catch(() => undefined);
+          events.forEach((e) => window.addEventListener(e, unlock, { once: true }));
+        });
+    };
+    if (intro.done) start();
+    else window.addEventListener(ENTER_EVENT, start, { once: true });
+    return () => {
+      window.removeEventListener(ENTER_EVENT, start);
+      events.forEach((e) => window.removeEventListener(e, unlock));
+    };
   }, []);
 
   const toggleSound = () => {
@@ -95,7 +105,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <video
                   ref={videoRef}
                   src="/video-pme.mp4"
-                  autoPlay
                   loop
                   playsInline
                   preload="auto"

@@ -8,6 +8,12 @@ interface IntroSplashProps {
 // Le bouton « Entrer » devient actif quand l'affiche a fini de grandir.
 const READY_AFTER_MS = 3600;
 
+// La vidéo de l'accueil attend ce signal pour démarrer.
+export const ENTER_EVENT = 'pme:enter';
+export const intro = {
+  done: typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('nointro'),
+};
+
 /**
  * Introduction à l'ouverture du site : l'affiche du parti « sort de l'écran » en grandissant,
  * s'arrête à sa taille maximale, et le visiteur doit cliquer sur « Entrer sur le site » pour continuer
@@ -25,6 +31,9 @@ export const IntroSplash: React.FC<IntroSplashProps> = ({ lang }) => {
 
   const enter = useCallback(() => {
     setLeaving(true);
+    intro.done = true;
+    // Envoyé pendant le clic : le navigateur autorise ainsi le son de la vidéo.
+    window.dispatchEvent(new Event(ENTER_EVENT));
     window.setTimeout(() => setVisible(false), 700);
   }, []);
 
