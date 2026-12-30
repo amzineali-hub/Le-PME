@@ -39,14 +39,14 @@ export const PartyLogo: React.FC<PartyLogoProps> = ({
   }, []);
 
   const sizeMap = {
-    sm: { icon: 'w-9 h-9', main: 'text-xs', tifinagh: 'text-[9px]', sub: 'text-[9px]' },
-    md: { icon: 'w-12 h-12', main: 'text-sm sm:text-base', tifinagh: 'text-[10px]', sub: 'text-xs' },
-    lg: { icon: 'w-16 h-16', main: 'text-lg', tifinagh: 'text-xs', sub: 'text-sm' },
-    xl: { icon: 'w-24 h-24 sm:w-28 sm:h-28', main: 'text-2xl sm:text-3xl', tifinagh: 'text-xs sm:text-sm', sub: 'text-sm sm:text-base' },
-    hero: { icon: 'w-full h-full', main: 'text-2xl', tifinagh: 'text-xs', sub: 'text-sm' },
+    sm: { icon: 'w-9 h-9', main: 'text-xs', sub: 'text-[9px]' },
+    md: { icon: 'w-12 h-12', main: 'text-sm sm:text-base', sub: 'text-xs' },
+    lg: { icon: 'w-16 h-16', main: 'text-lg', sub: 'text-sm' },
+    xl: { icon: 'w-24 h-24 sm:w-28 sm:h-28', main: 'text-2xl sm:text-3xl', sub: 'text-sm sm:text-base' },
+    hero: { icon: 'w-full h-full', main: 'text-2xl', sub: 'text-sm' },
   };
 
-  const { icon, main, tifinagh, sub } = sizeMap[size];
+  const { icon, main, sub } = sizeMap[size];
 
   // Current image source to attempt:
   // 1. If customLogo is set in localStorage, use that first
@@ -256,13 +256,6 @@ export const PartyLogo: React.FC<PartyLogoProps> = ({
             حزب المغرب الصاعد
           </div>
 
-          {/* Line 2: Constitutional Tifinagh Inscription matching the emblem */}
-          <div
-            className={`font-mono font-bold tracking-widest text-[#38bdf8] ${tifinagh}`}
-            title="ⵜⴰⵎⴰⵣⵉⵖⵜ"
-          >
-            • ⵔ • ⵚ • ⴱ • ⵇ &nbsp;|&nbsp; ⵍ ⵎ ⵖ ⵔ ⵉ ⴱ &nbsp;• 匚 • ⵎ • ⵚ
-          </div>
 
           {/* Line 3: French Name in bold clean white */}
           <div
